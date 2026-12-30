@@ -77,12 +77,12 @@ const generateVueFile = (file, type, vueType) => {
       }
     );
     match = match.replace(
-      /(['"`])([^'"`\n\r]*[\u4e00-\u9fa5]+[^'"`\n\r]*)(['"`])/gim,
-      (_, prev, match, after) => {
+      /(['"`])((?:\.|(?!\1)[^\n\r])*?[\u4e00-\u9fa5]+(?:\.|(?!\1)[^\n\r])*?)\1/gim,
+      (_, quote, match) => {
         match = match.trim();
         let currentKey;
         let result = '';
-        if (prev !== '`') {
+        if (quote !== '`') {
           //对于普通字符串的替换
           currentKey = getCurrentKey(match, file);
           result =
